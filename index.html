@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tienda Doña Agustina 🛒</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --rojo:#c0392b;--rojo2:#e74c3c;--amarillo:#f39c12;--amarillo2:#f1c40f;
+  --crema:#fdf8f0;--crema2:#fef9ec;--verde:#27ae60;--verde2:#2ecc71;
+  --marron:#6d3a1f;--marron2:#8b4513;--gris:#f4f0e8;
+  --texto:#2c1810;--blanco:#fff;--sombra:0 6px 30px rgba(44,24,16,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--crema);color:var(--texto);overflow-x:hidden;}
+
+.topbar{background:var(--rojo);color:#fff;text-align:center;padding:8px 16px;font-size:.82rem;font-weight:600;letter-spacing:.5px;}
+.topbar span{color:var(--amarillo2);}
+
+header{position:relative;background:linear-gradient(135deg,var(--marron) 0%,#3d1a08 60%,#1a0a02 100%);padding:60px 20px 80px;overflow:hidden;text-align:center;}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 50%,rgba(243,156,18,.18) 0%,transparent 55%),radial-gradient(ellipse at 85% 20%,rgba(192,57,43,.25) 0%,transparent 50%);}
+header::after{content:'';position:absolute;inset:0;opacity:.06;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%),repeating-linear-gradient(-45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:28px 28px;}
+.header-inner{position:relative;z-index:1;}
+.tienda-tag{display:inline-block;background:var(--amarillo);color:var(--marron);font-size:.72rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;padding:5px 18px;border-radius:20px;margin-bottom:20px;animation:fadeUp .6s ease both;}
+.logo{font-family:'Abril Fatface',serif;font-size:clamp(3.2rem,10vw,7rem);color:#fff;line-height:1;text-shadow:0 4px 40px rgba(0,0,0,.5),0 0 80px rgba(243,156,18,.3);animation:fadeUp .7s .1s ease both;}
+.logo em{color:var(--amarillo);font-style:normal;display:block;}
+.tagline{color:rgba(255,255,255,.75);font-size:clamp(.95rem,2.5vw,1.2rem);font-weight:300;margin-top:14px;letter-spacing:.5px;animation:fadeUp .8s .2s ease both;}
+.header-badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px;animation:fadeUp .9s .3s ease both;}
+.badge{background:rgba(255,255,255,.1);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.8rem;font-weight:600;padding:6px 16px;border-radius:20px;}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;line-height:0;}
+.wave svg{display:block;}
+
+.cat-nav{background:var(--rojo);display:flex;overflow-x:auto;gap:6px;padding:10px 16px;scrollbar-width:none;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.cat-nav::-webkit-scrollbar{display:none;}
+.cat-btn{flex-shrink:0;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;font-family:'Nunito',sans-serif;font-size:.82rem;font-weight:700;padding:6px 16px;border-radius:20px;cursor:pointer;white-space:nowrap;transition:background .2s;}
+.cat-btn:hover,.cat-btn.active{background:var(--amarillo);color:var(--marron);border-color:var(--amarillo);}
+
+main{max-width:1140px;margin:0 auto;padding:50px 16px 120px;}
+.seccion{margin-bottom:60px;}
+.sec-titulo{display:flex;align-items:center;gap:12px;font-family:'Abril Fatface',serif;font-size:1.7rem;color:var(--rojo);margin-bottom:6px;}
+.sec-titulo .ico{font-size:1.8rem;}
+.sec-linea{width:50px;height:3px;background:linear-gradient(90deg,var(--amarillo),var(--rojo));border-radius:2px;margin-bottom:24px;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:18px;}
+.card{background:var(--blanco);border-radius:20px;box-shadow:var(--sombra);overflow:hidden;border:1.5px solid rgba(211,167,40,.15);transition:transform .22s,box-shadow .22s;display:flex;flex-direction:column;}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(44,24,16,.18);}
+.card-img{height:110px;display:flex;align-items:center;justify-content:center;font-size:3.8rem;background:linear-gradient(135deg,var(--crema2),var(--gris));position:relative;}
+.card-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--rojo),var(--amarillo));}
+.card-body{padding:14px 16px 18px;flex:1;display:flex;flex-direction:column;}
+.card-nombre{font-weight:800;font-size:1rem;color:var(--texto);margin-bottom:3px;}
+.card-desc{font-size:.78rem;color:#999;line-height:1.45;flex:1;margin-bottom:10px;}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.card-precio{font-family:'Abril Fatface',serif;font-size:1.2rem;color:var(--rojo2);}
+.card-precio small{font-family:'Nunito',sans-serif;font-size:.65rem;color:#aaa;font-weight:400;}
+.btn-add{background:var(--rojo);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .18s,transform .18s;flex-shrink:0;}
+.btn-add:hover{background:var(--amarillo);transform:rotate(90deg) scale(1.1);}
+
+.carrito-fab{position:fixed;bottom:28px;right:24px;z-index:200;background:var(--verde);color:#fff;border:none;border-radius:50px;padding:14px 22px;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 6px 28px rgba(39,174,96,.5);transition:transform .2s,box-shadow .2s;animation:pulsev 2.5s infinite;}
+.carrito-fab:hover{transform:scale(1.07);box-shadow:0 10px 36px rgba(39,174,96,.65);}
+.carrito-fab .badge-cnt{background:var(--amarillo2);color:var(--marron);font-size:.75rem;font-weight:900;min-width:22px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center;padding:0 5px;}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(3px);}
+.overlay.open{opacity:1;pointer-events:all;}
+.panel{position:fixed;right:0;top:0;bottom:0;width:min(420px,100vw);background:var(--blanco);z-index:301;box-shadow:-8px 0 40px rgba(0,0,0,.2);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);}
+.panel.open{transform:translateX(0);}
+.panel-header{background:var(--rojo);color:#fff;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.panel-header h3{font-family:'Abril Fatface',serif;font-size:1.4rem;}
+.btn-cerrar{background:rgba(255,255,255,.2);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.3rem;cursor:pointer;}
+.panel-body{flex:1;overflow-y:auto;padding:20px 24px;}
+.carrito-vacio{text-align:center;padding:50px 20px;color:#bbb;}
+.carrito-vacio .ico{font-size:3.5rem;display:block;margin-bottom:12px;}
+.item-carrito{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0ebe0;}
+.item-carrito .ico{font-size:2rem;flex-shrink:0;}
+.item-info{flex:1;}
+.item-nombre{font-weight:700;font-size:.95rem;}
+.item-precio-unit{font-size:.78rem;color:#aaa;}
+.item-controls{display:flex;align-items:center;gap:8px;}
+.btn-ctrl{background:var(--gris);border:none;width:26px;height:26px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--marron);transition:background .15s;}
+.btn-ctrl:hover{background:var(--amarillo2);}
+.item-qty{font-weight:800;font-size:.95rem;min-width:20px;text-align:center;}
+.item-subtotal{font-weight:800;font-size:.95rem;color:var(--rojo2);}
+.panel-footer{border-top:2px solid var(--gris);padding:20px 24px;flex-shrink:0;}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.total-label{font-weight:700;font-size:1rem;color:#888;}
+.total-val{font-family:'Abril Fatface',serif;font-size:1.8rem;color:var(--rojo);}
+.nombre-wrap{margin-bottom:12px;}
+.inp{width:100%;border:1.5px solid #ddd;border-radius:12px;padding:11px 14px;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--texto);outline:none;transition:border-color .2s;}
+.inp:focus{border-color:var(--verde);}
+.btn-wsp{width:100%;background:#25d366;color:#fff;border:none;border-radius:14px;padding:15px;font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .18s,box-shadow .18s;}
+.btn-wsp:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,211,102,.55);}
+.btn-vaciar{width:100%;background:none;border:1.5px solid #ddd;border-radius:12px;padding:10px;font-family:'Nunito',sans-serif;font-size:.88rem;color:#bbb;cursor:pointer;margin-top:8px;transition:border-color .2s,color .2s;}
+.btn-vaciar:hover{border-color:var(--rojo);color:var(--rojo);}
+
+.sobre{background:linear-gradient(135deg,var(--marron),#3d1a08);border-radius:24px;padding:50px 40px;display:flex;align-items:center;gap:40px;color:#fff;box-shadow:var(--sombra);}
+.sobre-ava{flex-shrink:0;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12);border:3px solid var(--amarillo);display:flex;align-items:center;justify-content:center;font-size:4rem;}
+.sobre h2{font-family:'Abril Fatface',serif;font-size:2rem;color:var(--amarillo);margin-bottom:8px;}
+.sobre p{color:rgba(255,255,255,.8);line-height:1.7;font-size:.97rem;}
+
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--texto);color:#fff;padding:10px 22px;border-radius:50px;font-size:.88rem;font-weight:700;z-index:400;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+footer{background:var(--marron);color:rgba(255,255,255,.7);text-align:center;padding:28px 20px;font-size:.85rem;}
+footer strong{color:var(--amarillo);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulsev{0%,100%{box-shadow:0 6px 28px rgba(39,174,96,.5)}50%{box-shadow:0 6px 40px rgba(39,174,96,.8)}}
+
+@media(max-width:600px){
+  .sobre{flex-direction:column;text-align:center;padding:36px 24px;}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">📍 Tu tiendita de barrio de confianza · WhatsApp: <span>67605117</span></div>
+
+<header>
+  <div class="header-inner">
+    <div class="tienda-tag">🏪 Tienda de Barrio — Bolivia</div>
+    <h1 class="logo">Doña<em>Agustina</em></h1>
+    <p class="tagline">Productos frescos, precios justos y atención de corazón</p>
+    <div class="header-badges">
+      <span class="badge">🌾 Granos y cereales</span>
+      <span class="badge">🍬 Dulces y golosinas</span>
+      <span class="badge">🧴 Limpieza</span>
+      <span class="badge">🥫 Abarrotes</span>
+    </div>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1200 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="60" width="100%">
+      <path d="M0,40 C300,80 900,0 1200,40 L1200,60 L0,60 Z" fill="#fdf8f0"/>
+    </svg>
+  </div>
+</header>
+
+<nav class="cat-nav" id="catNav">
+  <button class="cat-btn active" onclick="filtrar('todos',this)">🛒 Todos</button>
+  <button class="cat-btn" onclick="filtrar('granos',this)">🌾 Granos</button>
+  <button class="cat-btn" onclick="filtrar('pastas',this)">🍝 Pastas</button>
+  <button class="cat-btn" onclick="filtrar('dulces',this)">🍬 Dulces</button>
+  <button class="cat-btn" onclick="filtrar('aceites',this)">🛢️ Aceites</button>
+  <button class="cat-btn" onclick="filtrar('limpieza',this)">🧴 Limpieza</button>
+  <button class="cat-btn" onclick="filtrar('bebidas',this)">🥤 Bebidas</button>
+  <button class="cat-btn" onclick="filtrar('varios',this)">📦 Varios</button>
+</nav>
+
+<main>
+
+  <section class="seccion" data-cat="granos">
+    <div class="sec-titulo"><span class="ico">🌾</span> Granos y Cereales</div>
+    <div class="sec-linea"></div>
+    <div class="grid">
+      <div class="card"><div class="card-img">🌾</div><div class="card-body"><div class="card-nombre">Arroz Dorado</div><div class="card-desc">Arroz blanco extra, grano largo, 1 kg</div><div class="card-footer"><div class="card-precio">Bs 9<small>/kg</small></div><button class="btn-add" onclick="agregar('Arroz Dorado 1kg',9,'🌾')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🫘</div><div class="card-body"><div class="card-nombre">Frijoles Negros</div><div class="card-desc">Frijol negro seleccionado, 1 kg</div><div class="card-footer"><div class="card-precio">Bs 12<small>/kg</small></div><button class="btn-add" onclick="agregar('Frijoles Negros 1kg',12,'🫘')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🌽</div><div class="card-body"><div class="card-nombre">Maíz Pelado</div><div class="card-desc">Maíz blanco pelado, 1 kg</div><div class="card-footer"><div class="card-precio">Bs 7<small>/kg</small></div><button class="btn-add" onclick="agregar('Maíz Pelado 1kg',7,'🌽')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🟤</div><div class="card-body"><div class="card-nombre">Lentejas</div><div class="card-desc">Lentejas seleccionadas, 500 gr</div><div class="card-footer"><div class="card-precio">Bs 8<small>/500g</small></div><button class="btn-add" onclick="agregar('Lentejas 500g',8,'🟤')">+</button></div></div></div>
+    </div>
+  </section>
+
+  <section class="seccion" data-cat="pastas">
+    <div class="sec-titulo"><span class="ico">🍝</span> Pastas y Harinas</div>
+    <div class="sec-linea"></div>
+    <div class="grid">
+      <div class="card"><div class="card-img">🍝</div><div class="card-body"><div class="card-nombre">Fideos Espagueti</div><div class="card-desc">Espaguetis 500g, primera calidad</div><div class="card-footer"><div class="card-precio">Bs 8<small>/paq</small></div><button class="btn-add" onclick="agregar('Fideos Espagueti 500g',8,'🍝')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🍜</div><div class="card-body"><div class="card-nombre">Fideos Corbata</div><div class="card-desc">Corbatitas 500g, perfectos para sopas</div><div class="card-footer"><div class="card-precio">Bs 7<small>/paq</small></div><button class="btn-add" onclick="agregar('Fideos Corbata 500g',7,'🍜')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🌾</div><div class="card-body"><div class="card-nombre">Harina de Trigo</div><div class="card-desc">Harina especial para repostería, 1 kg</div><div class="card-footer"><div class="card-precio">Bs 10<small>/kg</small></div><button class="btn-add" onclick="agregar('Harina de Trigo 1kg',10,'🌾')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🫓</div><div class="card-body"><div class="card-nombre">Harina de Maíz</div><div class="card-desc">Harina de maíz fina, 1 kg</div><div class="card-footer"><div class="card-precio">Bs 8<small>/kg</small></div><button class="btn-add" onclick="agregar('Harina de Maíz 1kg',8,'🫓')">+</button></div></div></div>
+    </div>
+  </section>
+
+  <section class="seccion" data-cat="dulces">
+    <div class="sec-titulo"><span class="ico">🍬</span> Dulces y Golosinas</div>
+    <div class="sec-linea"></div>
+    <div class="grid">
+      <div class="card"><div class="card-img">🍬</div><div class="card-body"><div class="card-nombre">Pilfrutas Mix</div><div class="card-desc">Bolsa de pilfrutas surtidas, 100 unidades</div><div class="card-footer"><div class="card-precio">Bs 5<small>/bolsa</small></div><button class="btn-add" onclick="agregar('Pilfrutas Mix x100',5,'🍬')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🍓</div><div class="card-body"><div class="card-nombre">Pilfrutas Fresa</div><div class="card-desc">Pilfrutas de fresa, 50 unidades</div><div class="card-footer"><div class="card-precio">Bs 3<small>/bolsa</small></div><button class="btn-add" onclick="agregar('Pilfrutas Fresa x50',3,'🍓')">+</button></div></div></div>
+      <div class="card"><div class="card-img">💊</div><div class="card-body"><div class="card-nombre">Pastillas de Menta</div><div class="card-desc">Pastillas refrescantes, tubo grande</div><div class="card-footer"><div class="card-precio">Bs 4<small>/tubo</small></div><button class="btn-add" onclick="agregar('Pastillas de Menta',4,'💊')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🍭</div><div class="card-body"><div class="card-nombre">Pastillas de Frutas</div><div class="card-desc">Caramelos duros surtidos, 12 unidades</div><div class="card-footer"><div class="card-precio">Bs 2<small>/paq</small></div><button class="btn-add" onclick="agregar('Pastillas de Frutas x12',2,'🍭')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🍪</div><div class="card-body"><div class="card-nombre">Galletas Surtidas</div><div class="card-desc">Galletas de vainilla y chocolate, 200g</div><div class="card-footer"><div class="card-precio">Bs 6<small>/paq</small></div><button class="btn-add" onclick="agregar('Galletas Surtidas 200g',6,'🍪')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🍫</div><div class="card-body"><div class="card-nombre">Chupetes Paleta</div><div class="card-desc">Paletas surtidas, 10 unidades</div><div class="card-footer"><div class="card-precio">Bs 5<small>/bolsa</small></div><button class="btn-add" onclick="agregar('Chupetes x10',5,'🍫')">+</button></div></div></div>
+    </div>
+  </section>
+
+  <section class="seccion" data-cat="aceites">
+    <div class="sec-titulo"><span class="ico">🛢️</span> Aceites y Condimentos</div>
+    <div class="sec-linea"></div>
+    <div class="grid">
+      <div class="card"><div class="card-img">🛢️</div><div class="card-body"><div class="card-nombre">Aceite Vegetal 1L</div><div class="card-desc">Aceite comestible, botella de 1 litro</div><div class="card-footer"><div class="card-precio">Bs 14<small>/bot</small></div><button class="btn-add" onclick="agregar('Aceite Vegetal 1L',14,'🛢️')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🧂</div><div class="card-body"><div class="card-nombre">Sal Yodada</div><div class="card-desc">Sal fina yodada, paquete 1 kg</div><div class="card-footer"><div class="card-precio">Bs 4<small>/kg</small></div><button class="btn-add" onclick="agregar('Sal Yodada 1kg',4,'🧂')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🍚</div><div class="card-body"><div class="card-nombre">Azúcar Blanca</div><div class="card-desc">Azúcar refinada, 1 kg</div><div class="card-footer"><div class="card-precio">Bs 7<small>/kg</small></div><button class="btn-add" onclick="agregar('Azúcar Blanca 1kg',7,'🍚')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🌶️</div><div class="card-body"><div class="card-nombre">Condimento Completo</div><div class="card-desc">Sazonador multiusos, bolsita 25g</div><div class="card-footer"><div class="card-precio">Bs 3<small>/sob</small></div><button class="btn-add" onclick="agregar('Condimento Completo 25g',3,'🌶️')">+</button></div></div></div>
+    </div>
+  </section>
+
+  <section class="seccion" data-cat="limpieza">
+    <div class="sec-titulo"><span class="ico">🧴</span> Limpieza del Hogar</div>
+    <div class="sec-linea"></div>
+    <div class="grid">
+      <div class="card"><div class="card-img">🧼</div><div class="card-body"><div class="card-nombre">Jabón de Ropa</div><div class="card-desc">Jabón lavandería barra grande, 400g</div><div class="card-footer"><div class="card-precio">Bs 5<small>/barra</small></div><button class="btn-add" onclick="agregar('Jabón de Ropa 400g',5,'🧼')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🧴</div><div class="card-body"><div class="card-nombre">Detergente en Polvo</div><div class="card-desc">Detergente multiusos, 500g</div><div class="card-footer"><div class="card-precio">Bs 9<small>/paq</small></div><button class="btn-add" onclick="agregar('Detergente en Polvo 500g',9,'🧴')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🪣</div><div class="card-body"><div class="card-nombre">Lavaplatos Líquido</div><div class="card-desc">Lavavajillas, bolsa 500ml</div><div class="card-footer"><div class="card-precio">Bs 7<small>/bolsa</small></div><button class="btn-add" onclick="agregar('Lavaplatos 500ml',7,'🪣')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🧻</div><div class="card-body"><div class="card-nombre">Papel Higiénico</div><div class="card-desc">Rollo doble hoja, paquete x4</div><div class="card-footer"><div class="card-precio">Bs 12<small>/paq</small></div><button class="btn-add" onclick="agregar('Papel Higiénico x4',12,'🧻')">+</button></div></div></div>
+    </div>
+  </section>
+
+  <section class="seccion" data-cat="bebidas">
+    <div class="sec-titulo"><span class="ico">🥤</span> Bebidas e Infusiones</div>
+    <div class="sec-linea"></div>
+    <div class="grid">
+      <div class="card"><div class="card-img">☕</div><div class="card-body"><div class="card-nombre">Café Molido</div><div class="card-desc">Café tostado y molido, 200g</div><div class="card-footer"><div class="card-precio">Bs 15<small>/paq</small></div><button class="btn-add" onclick="agregar('Café Molido 200g',15,'☕')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🍵</div><div class="card-body"><div class="card-nombre">Té de Manzanilla</div><div class="card-desc">Sobres de manzanilla, caja x20</div><div class="card-footer"><div class="card-precio">Bs 8<small>/caja</small></div><button class="btn-add" onclick="agregar('Té Manzanilla x20',8,'🍵')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🟡</div><div class="card-body"><div class="card-nombre">Refresco en Polvo</div><div class="card-desc">Tang o similar, sabores surtidos, sobre</div><div class="card-footer"><div class="card-precio">Bs 2<small>/sob</small></div><button class="btn-add" onclick="agregar('Refresco en Polvo',2,'🟡')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🌿</div><div class="card-body"><div class="card-nombre">Hierba Mate</div><div class="card-desc">Mate selecto, paquete 500g</div><div class="card-footer"><div class="card-precio">Bs 18<small>/paq</small></div><button class="btn-add" onclick="agregar('Hierba Mate 500g',18,'🌿')">+</button></div></div></div>
+    </div>
+  </section>
+
+  <section class="seccion" data-cat="varios">
+    <div class="sec-titulo"><span class="ico">📦</span> Artículos Varios</div>
+    <div class="sec-linea"></div>
+    <div class="grid">
+      <div class="card"><div class="card-img">🥫</div><div class="card-body"><div class="card-nombre">Atún en Lata</div><div class="card-desc">Atún en aceite, lata 170g</div><div class="card-footer"><div class="card-precio">Bs 14<small>/lata</small></div><button class="btn-add" onclick="agregar('Atún en Lata 170g',14,'🥫')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🍅</div><div class="card-body"><div class="card-nombre">Tomate Triturado</div><div class="card-desc">Pulpa de tomate, bolsa 200g</div><div class="card-footer"><div class="card-precio">Bs 5<small>/bolsa</small></div><button class="btn-add" onclick="agregar('Tomate Triturado 200g',5,'🍅')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🕯️</div><div class="card-body"><div class="card-nombre">Velas</div><div class="card-desc">Velas blancas, paquete x6</div><div class="card-footer"><div class="card-precio">Bs 6<small>/paq</small></div><button class="btn-add" onclick="agregar('Velas x6',6,'🕯️')">+</button></div></div></div>
+      <div class="card"><div class="card-img">🔥</div><div class="card-body"><div class="card-nombre">Fósforos</div><div class="card-desc">Caja de fósforos grande</div><div class="card-footer"><div class="card-precio">Bs 2<small>/caja</small></div><button class="btn-add" onclick="agregar('Fósforos caja',2,'🔥')">+</button></div></div></div>
+    </div>
+  </section>
+
+  <div class="sobre">
+    <div class="sobre-ava">👵</div>
+    <div>
+      <h2>Doña Agustina</h2>
+      <p>Soy la señora de confianza del barrio. Llevo años atendiendo a mis vecinos con cariño, ofreciendo los mejores productos a precios honestos. Mi tienda es su tienda, siempre habrá algo para usted. ¡Haga su pedido y se lo tengo listo enseguida!</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  © 2025 <strong>Tienda Doña Agustina</strong> · Tu barrio, Bolivia · WhatsApp <strong>+591 67605117</strong>
+</footer>
+
+<button class="carrito-fab" id="carritoFab" onclick="abrirPanel()">
+  <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+  Mi Pedido
+  <span class="badge-cnt" id="cntBadge">0</span>
+</button>
+
+<div class="overlay" id="overlay" onclick="cerrarPanel()"></div>
+
+<aside class="panel" id="panel">
+  <div class="panel-header">
+    <h3>🛒 Tu Pedido</h3>
+    <button class="btn-cerrar" onclick="cerrarPanel()">✕</button>
+  </div>
+  <div class="panel-body" id="panelBody">
+    <div class="carrito-vacio" id="carritoVacio">
+      <span class="ico">🛒</span>
+      <p>Tu carrito está vacío.<br/>Agregá productos desde la lista.</p>
+    </div>
+    <div id="itemsLista"></div>
+  </div>
+  <div class="panel-footer" id="panelFooter" style="display:none">
+    <div class="total-row">
+      <span class="total-label">Total estimado:</span>
+      <span class="total-val" id="totalVal">Bs 0</span>
+    </div>
+    <div class="nombre-wrap">
+      <input class="inp" id="nombreCliente" type="text" placeholder="Tu nombre (para el pedido)..."/>
+    </div>
+    <button class="btn-wsp" onclick="enviarWsp()">
+      <svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar Pedido por WhatsApp
+    </button>
+    <button class="btn-vaciar" onclick="vaciarCarrito()">🗑 Vaciar carrito</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WSP_NUM = '59167605117';
+let carrito = {};
+
+function agregar(nombre, precio, ico) {
+  if (carrito[nombre]) { carrito[nombre].qty++; }
+  else { carrito[nombre] = { nombre, precio, ico, qty: 1 }; }
+  actualizarUI();
+  mostrarToast(ico + ' ' + nombre.split(' ')[0] + ' agregado al pedido');
+}
+
+function cambiarQty(nombre, delta) {
+  if (!carrito[nombre]) return;
+  carrito[nombre].qty += delta;
+  if (carrito[nombre].qty <= 0) delete carrito[nombre];
+  actualizarUI();
+}
+
+function vaciarCarrito() {
+  if (!Object.keys(carrito).length) return;
+  if (confirm('¿Vaciar todo el carrito?')) { carrito = {}; actualizarUI(); }
+}
+
+function actualizarUI() {
+  const items = Object.values(carrito);
+  const total = items.reduce((s, i) => s + i.precio * i.qty, 0);
+  const cnt   = items.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cntBadge').textContent = cnt;
+  document.getElementById('carritoVacio').style.display  = items.length ? 'none' : '';
+  document.getElementById('panelFooter').style.display   = items.length ? '' : 'none';
+  document.getElementById('totalVal').textContent = 'Bs ' + total;
+  document.getElementById('itemsLista').innerHTML = items.map(i => `
+    <div class="item-carrito">
+      <span class="ico">${i.ico}</span>
+      <div class="item-info">
+        <div class="item-nombre">${i.nombre}</div>
+        <div class="item-precio-unit">Bs ${i.precio} c/u</div>
+      </div>
+      <div class="item-controls">
+        <button class="btn-ctrl" onclick="cambiarQty('${i.nombre.replace(/'/g,"\\'")}', -1)">−</button>
+        <span class="item-qty">${i.qty}</span>
+        <button class="btn-ctrl" onclick="cambiarQty('${i.nombre.replace(/'/g,"\\'")}', 1)">+</button>
+      </div>
+      <div class="item-subtotal">Bs ${i.precio * i.qty}</div>
+    </div>`).join('');
+}
+
+function abrirPanel()  { document.getElementById('panel').classList.add('open');   document.getElementById('overlay').classList.add('open'); }
+function cerrarPanel() { document.getElementById('panel').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
+
+function mostrarToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function enviarWsp() {
+  const nombre = document.getElementById('nombreCliente').value.trim();
+  const items  = Object.values(carrito);
+  if (!items.length) { alert('Tu carrito está vacío 🛒'); return; }
+  if (!nombre)       { alert('Por favor ingresá tu nombre 😊'); document.getElementById('nombreCliente').focus(); return; }
+  const total  = items.reduce((s,i) => s + i.precio * i.qty, 0);
+  const lineas = items.map(i => '  ' + i.ico + ' ' + i.nombre + ' x' + i.qty + ' = Bs ' + (i.precio * i.qty)).join('\n');
+  const msg =
+    '🛒 *Pedido – Tienda Doña Agustina*\n\n' +
+    '👤 *Cliente:* ' + nombre + '\n\n' +
+    '📋 *Productos:*\n' + lineas + '\n\n' +
+    '💰 *Total estimado: Bs ' + total + '*\n\n' +
+    '¡Muchas gracias Doña Agustina! 🙏';
+  window.open('https://wa.me/' + WSP_NUM + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function filtrar(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.seccion').forEach(s => {
+    s.style.display = (cat === 'todos' || s.dataset.cat === cat) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
